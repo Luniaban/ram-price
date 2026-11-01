@@ -1,0 +1,141 @@
+{
+ "model_name": "Random Forest",
+ "features": [
+  "ram_generation",
+  "brand_group",
+  "condition_group",
+  "capacity_gb",
+  "bus_speed_mhz",
+  "unit_type",
+  "form_factor",
+  "is_ecc"
+ ],
+ "categories": {
+  "ram_generation": [
+   "DDR4",
+   "DDR5"
+  ],
+  "brand_group": [
+   "A-Tech",
+   "BytecRAM",
+   "Corsair",
+   "Crucial",
+   "G.Skill",
+   "Generik",
+   "Kingston",
+   "Lainnya",
+   "Micron",
+   "OWC",
+   "Patriot",
+   "RigidRAM",
+   "SK hynix",
+   "Samsung",
+   "TeamGroup"
+  ],
+  "condition_group": [
+   "Baru",
+   "Bekas",
+   "Open box",
+   "Refurbished"
+  ],
+  "unit_type": [
+   "Kit (2 keping)",
+   "Single"
+  ],
+  "form_factor": [
+   "Desktop (UDIMM)",
+   "Laptop (SODIMM)",
+   "Server (RDIMM)"
+  ]
+ },
+ "speeds": {
+  "DDR4": [
+   2133,
+   2400,
+   2666,
+   3200
+  ],
+  "DDR5": [
+   4800,
+   5200,
+   5600,
+   6000,
+   6400,
+   7200,
+   8000
+  ]
+ },
+ "capacities": [
+  4,
+  8,
+  16,
+  24,
+  32,
+  36,
+  38,
+  48,
+  64,
+  96,
+  128,
+  192,
+  256,
+  384,
+  532,
+  1536
+ ],
+ "metrics_test": {
+  "Baseline (median per generasi)": {
+   "MAE_USD": 115.749,
+   "RMSE_USD": 324.046,
+   "R2_USD": 0.103,
+   "R2_log": 0.529,
+   "Median_APE_%": 43.779
+  },
+  "Regresi Linear (Ridge)": {
+   "MAE_USD": 55.068,
+   "RMSE_USD": 152.107,
+   "R2_USD": 0.802,
+   "R2_log": 0.898,
+   "Median_APE_%": 12.766
+  },
+  "Decision Tree": {
+   "MAE_USD": 60.128,
+   "RMSE_USD": 245.176,
+   "R2_USD": 0.487,
+   "R2_log": 0.89,
+   "Median_APE_%": 10.043
+  },
+  "Random Forest": {
+   "MAE_USD": 53.286,
+   "RMSE_USD": 253.976,
+   "R2_USD": 0.449,
+   "R2_log": 0.897,
+   "Median_APE_%": 9.096
+  },
+  "Gradient Boosting": {
+   "MAE_USD": 52.774,
+   "RMSE_USD": 244.71,
+   "R2_USD": 0.489,
+   "R2_log": 0.907,
+   "Median_APE_%": 8.893
+  }
+ },
+ "importance": {
+  "num__capacity_gb": 0.7121,
+  "num__bus_speed_mhz": 0.1106,
+  "cat__condition_group_Bekas": 0.0395,
+  "cat__ram_generation_DDR4": 0.0376,
+  "cat__condition_group_Baru": 0.0295,
+  "cat__form_factor_Server (RDIMM)": 0.0098,
+  "cat__brand_group_Lainnya": 0.0075,
+  "cat__condition_group_Open box": 0.0069,
+  "cat__ram_generation_DDR5": 0.0067,
+  "cat__form_factor_Laptop (SODIMM)": 0.0049,
+  "num__is_ecc": 0.0049,
+  "cat__form_factor_Desktop (UDIMM)": 0.0037,
+  "cat__brand_group_Crucial": 0.0035,
+  "cat__brand_group_Generik": 0.0035,
+  "cat__brand_group_Samsung": 0.0032
+ },
+ "n_rows": 2700
+}

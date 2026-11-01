@@ -1,0 +1,941 @@
+{
+  "price_tiers": {
+    "labels": [
+      "< $50",
+      "$50 - $99",
+      "$100 - $199",
+      "$200 - $499",
+      "$500 - $999",
+      "\u2265 $1,000"
+    ],
+    "counts": [
+      354,
+      546,
+      619,
+      901,
+      253,
+      27
+    ]
+  },
+  "capacity_distribution": {
+    "labels": [
+      "4 GB",
+      "8 GB",
+      "16 GB",
+      "24 GB",
+      "32 GB",
+      "48 GB",
+      "64 GB",
+      "96 GB",
+      "128 GB",
+      "256 GB"
+    ],
+    "counts": [
+      221,
+      612,
+      849,
+      10,
+      762,
+      42,
+      157,
+      19,
+      18,
+      2
+    ]
+  },
+  "generation_distribution": {
+    "labels": [
+      "DDR5",
+      "DDR4"
+    ],
+    "counts": [
+      1431,
+      1269
+    ]
+  },
+  "condition_distribution": {
+    "labels": [
+      "Baru",
+      "Bekas",
+      "Open box",
+      "Refurbished"
+    ],
+    "counts": [
+      1474,
+      771,
+      440,
+      15
+    ]
+  },
+  "form_factor_distribution": {
+    "labels": [
+      "Desktop (UDIMM)",
+      "Laptop (SODIMM)",
+      "Server (RDIMM)"
+    ],
+    "counts": [
+      1741,
+      846,
+      113
+    ]
+  },
+  "error_tiers": {
+    "labels": [
+      "< 5% (Sangat Akurat)",
+      "5% - 10% (Akurat)",
+      "10% - 20% (Wajar)",
+      "20% - 35% (Deviasi Sedang)",
+      "> 35% (Outlier/Server)"
+    ],
+    "counts": [
+      239,
+      91,
+      115,
+      54,
+      41
+    ]
+  },
+  "scatter_points": [
+    {
+      "x": 25.24,
+      "y": 59.58,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 28.0,
+      "y": 25.62,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Samsung"
+    },
+    {
+      "x": 34.0,
+      "y": 45.47,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Crucial"
+    },
+    {
+      "x": 37.99,
+      "y": 35.78,
+      "cap": 4.0,
+      "gen": "DDR4",
+      "brand": "Samsung"
+    },
+    {
+      "x": 42.49,
+      "y": 33.07,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Samsung"
+    },
+    {
+      "x": 44.95,
+      "y": 44.95,
+      "cap": 4.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 53.78,
+      "y": 57.79,
+      "cap": 4.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 54.35,
+      "y": 54.02,
+      "cap": 4.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 54.35,
+      "y": 53.41,
+      "cap": 4.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 54.95,
+      "y": 55.13,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Samsung"
+    },
+    {
+      "x": 56.99,
+      "y": 57.44,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Micron"
+    },
+    {
+      "x": 58.1,
+      "y": 52.71,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Samsung"
+    },
+    {
+      "x": 59.78,
+      "y": 57.79,
+      "cap": 4.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 59.99,
+      "y": 60.01,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 59.99,
+      "y": 59.99,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 59.99,
+      "y": 59.99,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 59.99,
+      "y": 60.01,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 59.99,
+      "y": 60.01,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 59.99,
+      "y": 60.01,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 66.99,
+      "y": 66.18,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 69.99,
+      "y": 68.88,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 69.99,
+      "y": 68.88,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 70.0,
+      "y": 106.29,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Corsair"
+    },
+    {
+      "x": 72.99,
+      "y": 72.78,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 72.99,
+      "y": 72.78,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 89.0,
+      "y": 82.39,
+      "cap": 8.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 93.0,
+      "y": 123.14,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 95.0,
+      "y": 104.17,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 96.95,
+      "y": 96.95,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 96.95,
+      "y": 96.95,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 96.95,
+      "y": 96.95,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 96.95,
+      "y": 98.53,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "RigidRAM"
+    },
+    {
+      "x": 100.0,
+      "y": 151.96,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Kingston"
+    },
+    {
+      "x": 109.99,
+      "y": 96.02,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 110.0,
+      "y": 123.41,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Micron"
+    },
+    {
+      "x": 114.98,
+      "y": 109.46,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 123.0,
+      "y": 164.8,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 123.95,
+      "y": 155.47,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 124.99,
+      "y": 132.65,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "Corsair"
+    },
+    {
+      "x": 124.99,
+      "y": 134.53,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Samsung"
+    },
+    {
+      "x": 129.95,
+      "y": 134.53,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Samsung"
+    },
+    {
+      "x": 137.0,
+      "y": 140.83,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "Micron"
+    },
+    {
+      "x": 144.99,
+      "y": 91.48,
+      "cap": 8.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 150.0,
+      "y": 218.72,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 152.95,
+      "y": 153.05,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 152.95,
+      "y": 152.94,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 152.95,
+      "y": 152.94,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "BytecRAM"
+    },
+    {
+      "x": 152.95,
+      "y": 157.93,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "RigidRAM"
+    },
+    {
+      "x": 152.95,
+      "y": 154.37,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "RigidRAM"
+    },
+    {
+      "x": 155.0,
+      "y": 145.7,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 159.0,
+      "y": 155.15,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 159.99,
+      "y": 150.3,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "OWC"
+    },
+    {
+      "x": 159.99,
+      "y": 139.15,
+      "cap": 8.0,
+      "gen": "DDR5",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 165.0,
+      "y": 145.34,
+      "cap": 8.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 169.99,
+      "y": 171.23,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 179.0,
+      "y": 137.53,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Micron"
+    },
+    {
+      "x": 179.99,
+      "y": 190.37,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Crucial"
+    },
+    {
+      "x": 188.88,
+      "y": 194.03,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 195.0,
+      "y": 181.3,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 199.0,
+      "y": 233.78,
+      "cap": 36.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 199.99,
+      "y": 206.27,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Patriot"
+    },
+    {
+      "x": 200.0,
+      "y": 114.29,
+      "cap": 8.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 200.0,
+      "y": 251.51,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 200.0,
+      "y": 145.34,
+      "cap": 8.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 200.0,
+      "y": 167.1,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 205.99,
+      "y": 209.08,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "Generik"
+    },
+    {
+      "x": 208.93,
+      "y": 610.65,
+      "cap": 128.0,
+      "gen": "DDR5",
+      "brand": "Generik"
+    },
+    {
+      "x": 210.0,
+      "y": 218.15,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 237.59,
+      "y": 130.36,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 239.99,
+      "y": 197.51,
+      "cap": 64.0,
+      "gen": "DDR4",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 244.99,
+      "y": 300.89,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "TeamGroup"
+    },
+    {
+      "x": 249.95,
+      "y": 230.63,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 255.69,
+      "y": 242.81,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Samsung"
+    },
+    {
+      "x": 261.17,
+      "y": 218.03,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 265.0,
+      "y": 298.86,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 267.29,
+      "y": 173.49,
+      "cap": 16.0,
+      "gen": "DDR4",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 275.0,
+      "y": 327.63,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Generik"
+    },
+    {
+      "x": 275.0,
+      "y": 295.44,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Samsung"
+    },
+    {
+      "x": 275.0,
+      "y": 325.37,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 279.07,
+      "y": 287.91,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 290.0,
+      "y": 310.47,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 290.38,
+      "y": 252.42,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "A-Tech"
+    },
+    {
+      "x": 292.0,
+      "y": 310.47,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 299.99,
+      "y": 287.36,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "TeamGroup"
+    },
+    {
+      "x": 299.99,
+      "y": 248.25,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "SK hynix"
+    },
+    {
+      "x": 300.0,
+      "y": 284.65,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 300.0,
+      "y": 337.14,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 300.0,
+      "y": 352.58,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Generik"
+    },
+    {
+      "x": 313.0,
+      "y": 288.77,
+      "cap": 24.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 319.99,
+      "y": 381.55,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 320.0,
+      "y": 266.75,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "Corsair"
+    },
+    {
+      "x": 320.0,
+      "y": 379.64,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 320.0,
+      "y": 457.88,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "TeamGroup"
+    },
+    {
+      "x": 330.0,
+      "y": 288.54,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 349.7,
+      "y": 313.01,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 349.99,
+      "y": 337.14,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 349.99,
+      "y": 364.95,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 354.99,
+      "y": 268.71,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 359.0,
+      "y": 367.46,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Crucial"
+    },
+    {
+      "x": 361.62,
+      "y": 273.39,
+      "cap": 32.0,
+      "gen": "DDR4",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 371.99,
+      "y": 397.95,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 400.0,
+      "y": 720.05,
+      "cap": 96.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 409.99,
+      "y": 449.87,
+      "cap": 48.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 420.0,
+      "y": 397.68,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 455.0,
+      "y": 540.93,
+      "cap": 64.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 499.97,
+      "y": 555.34,
+      "cap": 64.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 508.19,
+      "y": 572.18,
+      "cap": 16.0,
+      "gen": "DDR5",
+      "brand": "Micron"
+    },
+    {
+      "x": 549.95,
+      "y": 572.45,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 549.99,
+      "y": 543.29,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Patriot"
+    },
+    {
+      "x": 570.0,
+      "y": 528.06,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Corsair"
+    },
+    {
+      "x": 579.99,
+      "y": 611.29,
+      "cap": 64.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 637.99,
+      "y": 496.18,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 639.99,
+      "y": 611.29,
+      "cap": 64.0,
+      "gen": "DDR5",
+      "brand": "Kingston"
+    },
+    {
+      "x": 680.0,
+      "y": 780.69,
+      "cap": 96.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 719.0,
+      "y": 738.3,
+      "cap": 64.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 808.3,
+      "y": 480.16,
+      "cap": 32.0,
+      "gen": "DDR5",
+      "brand": "Lainnya"
+    },
+    {
+      "x": 911.99,
+      "y": 738.3,
+      "cap": 64.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 1099.0,
+      "y": 682.37,
+      "cap": 48.0,
+      "gen": "DDR5",
+      "brand": "G.Skill"
+    },
+    {
+      "x": 3250.0,
+      "y": 2794.98,
+      "cap": 128.0,
+      "gen": "DDR5",
+      "brand": "Micron"
+    },
+    {
+      "x": 6000.0,
+      "y": 1971.28,
+      "cap": 1536.0,
+      "gen": "DDR4",
+      "brand": "SK hynix"
+    }
+  ],
+  "test_samples_count": 540
+}
