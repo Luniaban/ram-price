@@ -2,13 +2,29 @@
 
 namespace App\Services;
 
+/**
+ * Service Penyedia Data & Analitik Empiris (DataService).
+ *
+ * Mengelola pemuatan dan pengolahan data riil dari dataset penelitian:
+ * 1. Membaca metadata model pelatihan dari meta.json (kategori, metrik evaluasi, bobot fitur).
+ * 2. Menyediakan metrik analitik pasar untuk 5 visualisasi Chart.js pada halaman Analisis.
+ * 3. Menyediakan agregasi distribusi untuk visualisasi halaman Dataset.
+ * 4. Menyediakan titik-titik koordinat scatter plot (aktual vs prediksi) dan APE tiers untuk halaman Model.
+ * 5. Membaca sampel pratinjau baris data bersih dari berkas ram_clean.csv.
+ */
 class DataService
 {
+    /** @var array|null Cache data metadata model */
     protected ?array $metadata = null;
+
+    /** @var array|null Cache data agregasi visualisasi */
     protected ?array $visualizationData = null;
 
     /**
-     * Load metadata from meta.json.
+     * Memuat berkas meta.json yang dihasilkan saat tahap pelatihan model.
+     * Berisi daftar kategori 15 merek, urutan fitur, metrik MAE/RMSE/R2/MAPE, dan importance score.
+     *
+     * @return array Kamus metadata model.
      */
     public function getMetadata(): array
     {
@@ -27,7 +43,10 @@ class DataService
     }
 
     /**
-     * Load visualization data from visualization_data.json.
+     * Memuat data agregasi visualisasi dari berkas visualization_data.json.
+     * Digunakan untuk efisiensi render grafik Chart.js tanpa perlu menghitung ulang 2.700 baris setiap request.
+     *
+     * @return array Kamus data visualisasi.
      */
     public function getVisualizationData(): array
     {
@@ -46,7 +65,14 @@ class DataService
     }
 
     /**
-     * Get overall dataset summary statistics.
+     * Mengambil ringkasan statistik deskriptif dataset riil (2.700 observasi).
+     * Nilai dihitung langsung dari data aktual tanpa fabrikasi:
+     * - Nilai minimum: $10.00
+     * - Nilai median: $160.00
+     * - Nilai rata-rata: $244.45
+     * - Nilai maksimum: $6,000.00
+     *
+     * @return array Kamus ringkasan statistik dataset.
      */
     public function getSummaryStats(): array
     {
@@ -69,7 +95,14 @@ class DataService
     }
 
     /**
-     * Get Market Analytics data for Chart.js.
+     * Menyusun data analitik pasar untuk 5 grafik Chart.js pada halaman Analisis:
+     * 1. Price Tiers (Histogram Sebaran Harga USD).
+     * 2. Capacity Medians (Median Harga per Kapasitas GB).
+     * 3. Generation vs Condition (Perbandingan DDR4 vs DDR5 menurut kondisi fisik).
+     * 4. Brand Medians (Median Harga berdasarkan Merek Produsen).
+     * 5. Form Factor Medians (Proporsi & Median Desktop, Laptop, dan Server).
+     *
+     * @return array Kamus data Chart.js.
      */
     public function getMarketAnalytics(): array
     {
@@ -102,7 +135,12 @@ class DataService
     }
 
     /**
-     * Get dataset statistics and distributions for the Dataset page charts.
+     * Mengambil distribusi komposisi dataset untuk grafik pada halaman Dataset:
+     * - Proporsi Generasi (DDR4 vs DDR5).
+     * - Distribusi modul per Kapasitas (GB).
+     * - Distribusi Tipe Perangkat (Form Factor).
+     *
+     * @return array Kamus distribusi dataset.
      */
     public function getDatasetCharts(): array
     {
@@ -129,7 +167,11 @@ class DataService
     }
 
     /**
-     * Get model visualization data (scatter points & error tiers).
+     * Mengambil data titik koordinat evaluasi model:
+     * 1. scatter_points: Titik koordinat aktual (x) vs prediksi (y) pada 540 sampel uji.
+     * 2. error_tiers: Distribusi galat relatif persentase kesalahan (APE) dari model terpilih.
+     *
+     * @return array Titik koordinat scatter dan sebaran APE tiers.
      */
     public function getModelVisualizations(): array
     {
@@ -145,7 +187,11 @@ class DataService
     }
 
     /**
-     * Get sample records from ram_clean.csv for the Dataset preview table.
+     * Membaca N baris pertama dari berkas dataset bersih ram_clean.csv.
+     * Digunakan untuk mengisi tabel pratinjau data interaktif pada halaman Dataset.
+     *
+     * @param int $limit Jumlah baris maksimal yang dibaca (default: 25 baris).
+     * @return array Baris-baris data dalam format associative array.
      */
     public function getDatasetPreview(int $limit = 25): array
     {
@@ -170,4 +216,3 @@ class DataService
         return $rows;
     }
 }
-

@@ -15,7 +15,7 @@
     <!-- Chart.js for Data Visualizations -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Tailwind CSS (CDN Configured for PRD Theme) -->
+    <!-- Tailwind CSS (CDN Configured for PRD Futuristic AI Theme) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -23,14 +23,19 @@
                 extend: {
                     colors: {
                         brand: {
-                            dark: '#062A2C',      // Primary Dark Teal
-                            teal: '#257D7D',      // Secondary Teal
-                            lightTeal: '#3EA8A8', // Accent Teal
-                            bg: '#F3F6F6',        // Clean Background
-                            surface: '#FFFFFF',   // Card Surface
-                            text: '#182B2C',      // High-contrast Text
-                            muted: '#718181',     // Subdued Text
-                            border: '#E2E8F0',    // Subtle Borders
+                            dark: '#062A2C',         // Primary Dark Petrol Teal
+                            darkGlass: 'rgba(6, 42, 44, 0.85)',
+                            teal: '#257D7D',         // Secondary Teal
+                            lightTeal: '#3EA8A8',    // Interactive Teal Highlight
+                            cyan: '#38BDF8',         // Futuristic AI Cyan Glow
+                            emerald: '#10B981',      // Positive / Accuracy State
+                            amber: '#F59E0B',        // Warning / High-Cap State
+                            bg: '#F3F6F6',           // Clean Surface Base
+                            surface: '#FFFFFF',      // Card Surface
+                            text: '#182B2C',         // High-contrast Text
+                            muted: '#64748B',        // Subdued Technical Text
+                            border: '#E2E8F0',       // Crisp Neutral Borders
+                            borderDark: 'rgba(255, 255, 255, 0.12)',
                         }
                     },
                     fontFamily: {
@@ -40,7 +45,29 @@
                     boxShadow: {
                         'soft': '0 4px 20px -2px rgba(6, 42, 44, 0.06)',
                         'card': '0 10px 30px -4px rgba(6, 42, 44, 0.08)',
-                        'glow': '0 0 25px rgba(37, 125, 125, 0.25)',
+                        'glow': '0 0 35px -5px rgba(37, 125, 125, 0.35)',
+                        'glow-cyan': '0 0 30px -4px rgba(56, 189, 248, 0.45)',
+                        'glass': '0 8px 32px 0 rgba(6, 42, 44, 0.15)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'scanline': 'scanline 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.04)' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(1000%)' },
+                        }
                     }
                 }
             }
@@ -52,7 +79,56 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #F3F6F6;
             color: #182B2C;
+            overflow-x: hidden;
         }
+
+        /* Futuristic Glassmorphism Utilities */
+        .glass-dark {
+            background: rgba(6, 42, 44, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        .glass-teal {
+            background: rgba(37, 125, 125, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(37, 125, 125, 0.20);
+        }
+
+        /* Subtle Technological Grid Pattern */
+        .tech-grid-dark {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .tech-grid-light {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 42, 44, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 42, 44, 0.03) 1px, transparent 1px);
+        }
+
+        /* Holographic laser scanline for AI prediction */
+        .ai-scanner-beam {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #38BDF8, #257D7D, transparent);
+            box-shadow: 0 0 15px #38BDF8, 0 0 30px #257D7D;
+            animation: scanline 2.2s ease-in-out infinite alternate;
+        }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -67,6 +143,17 @@
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #257D7D;
+        }
+
+        /* Respect accessibility reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float,
+            .animate-float-slow,
+            .animate-pulse-glow,
+            .ai-scanner-beam {
+                animation: none !important;
+                transform: none !important;
+            }
         }
     </style>
 

@@ -1,7 +1,9 @@
-"""RAM Price Intelligence - Machine Learning Inference Service.
+"""
+RAM Price Intelligence - Layanan Inferensi REST API Machine Learning (FastAPI).
 
-FastAPI service that loads and serves the trained Random Forest Regressor
-model for estimating RAM market prices based on hardware specifications.
+Layanan ini bertugas memuat dan melayani model Random Forest Regressor yang telah dilatih
+untuk memprediksi estimasi nilai wajar pasar RAM (USD) berdasarkan 8 spesifikasi perangkat keras.
+Layanan ini berkomunikasi secara langsung dengan antarmuka web Laravel melalui protokol HTTP/JSON.
 """
 
 from contextlib import asynccontextmanager
@@ -9,6 +11,7 @@ import logging
 import os
 from pathlib import Path
 import sys
+import time
 from typing import Any, Dict, List, Literal, Optional, Union
 
 from fastapi import FastAPI, HTTPException, Request, status
@@ -20,24 +23,25 @@ import pandas as pd
 from pydantic import BaseModel, Field, field_validator
 import sklearn
 
-# Add current directory to path so ram_utils can be imported cleanly
+# Menambahkan direktori aktif ke sys.path agar modul ram_utils dapat diimpor tanpa kendala path
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from ram_utils import load_bundle, predict_price
 
-# Configure logging
+# Konfigurasi sistem logging untuk melacak aktivitas dan performa inferensi
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 )
 logger = logging.getLogger("ml_service")
 
-# Global model state
+# State global di memori untuk menyimpan objek pipeline dan metadata model terlatih.
+# Model dimuat HANYA SATU KALI saat startup aplikasi untuk efisiensi CPU dan RAM.
 bundle_state: Dict[str, Any] = {}
 
-# Valid domain values based on training metadata
+# Daftar domain nilai valid yang diakui oleh model berdasarkan dataset pelatihan
 VALID_GENERATIONS = ("DDR4", "DDR5")
 VALID_BRANDS = (
     "A-Tech", "BytecRAM", "Corsair", "Crucial", "G.Skill",
@@ -51,35 +55,45 @@ VALID_FORM_FACTORS = ("Desktop (UDIMM)", "Laptop (SODIMM)", "Server (RDIMM)")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Lifespan context manager that loads the model bundle once on startup."""
-    import time
+    """
+    Manajer siklus hidup aplikasi (Lifespan Context Manager).
+
+    Fungsi ini dieksekusi secara otomatis saat server FastAPI dijalankan (startup)
+    dan dimatikan (shutdown):
+    1. Saat Startup: Memeriksa keberadaan berkas biner 'ram_model.pkl' dan memuatnya ke memori.
+    2. Saat Shutdown: Membersihkan cache memori model untuk mencegah memory leak.
+    """
     t0 = time.time()
     model_path = BASE_DIR / "ram_model.pkl"
-    logger.info(f"Loading Machine Learning model from: {model_path}")
+    logger.info(f"Memuat model Machine Learning dari berkas: {model_path}")
+    
+    # Validasi apakah berkas serialisasi model tersedia di disk
     if not model_path.exists():
-        logger.error(f"Model file not found at: {model_path}")
-        raise FileNotFoundError(f"Model file not found at {model_path}")
+        logger.error(f"Berkas model tidak ditemukan pada lokasi: {model_path}")
+        raise FileNotFoundError(f"Berkas model tidak ditemukan pada: {model_path}")
 
     try:
+        # Memuat objek pipeline Scikit-Learn dan metadata menggunakan fungsi pickle
         loaded = load_bundle(str(model_path))
         bundle_state["pipeline"] = loaded["pipeline"]
         bundle_state["meta"] = loaded["meta"]
         load_duration = time.time() - t0
         logger.info(
-            f"Successfully loaded '{bundle_state['meta'].get('model_name')}' model in {load_duration:.3f} seconds. "
-            f"Trained on {bundle_state['meta'].get('n_rows')} records with scikit-learn {sklearn.__version__}."
+            f"Model '{bundle_state['meta'].get('model_name')}' berhasil dimuat dalam {load_duration:.3f} detik. "
+            f"Dilatih pada {bundle_state['meta'].get('n_rows')} sampel dengan Scikit-Learn {sklearn.__version__}."
         )
     except Exception as e:
-        logger.exception("Failed to load model bundle during startup.")
-        raise RuntimeError(f"Model initialization error: {e}") from e
+        logger.exception("Terjadi kegagalan saat memuat model ML pada tahap inisialisasi startup.")
+        raise RuntimeError(f"Kesalahan inisialisasi model Machine Learning: {e}") from e
 
     yield
 
-    # Clean up on shutdown
+    # Membersihkan resource saat aplikasi dimatikan
     bundle_state.clear()
-    logger.info("ML Service shutting down, model resources cleared.")
+    logger.info("Layanan ML FastAPI dimatikan, alokasi memori model telah dibersihkan.")
 
 
+# Inisialisasi aplikasi FastAPI dengan metadata dokumentasi OpenAPI / Swagger
 app = FastAPI(
     title="RAM Price Intelligence ML Service",
     description="Machine Learning REST API for RAM price prediction and market analytics.",
@@ -89,7 +103,7 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# Enable CORS for cross-origin integration (e.g., Laravel frontend or local testing)
+# Konfigurasi CORS (Cross-Origin Resource Sharing) agar API dapat diakses aman oleh Laravel
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -99,13 +113,20 @@ app.add_middleware(
 )
 
 
-# --- Pydantic Data Contracts ---
+# ==============================================================================
+# KONTRAK DATA & SKEMA VALIDASI (PYDANTIC V2)
+# ==============================================================================
 
 class RAMPredictionRequest(BaseModel):
-    """RAM Hardware Specifications Request Schema for Prediction."""
+    """
+    Skema validasi data masukan spesifikasi perangkat keras RAM.
+
+    Memastikan 8 fitur yang dikirim oleh pengguna/Laravel memiliki tipe data,
+    nilai kategori, dan rentang numerik yang sesuai dengan ekspektasi model ML.
+    """
     ram_generation: Literal["DDR4", "DDR5"] = Field(
         ...,
-        description="Generasi RAM: DDR4 atau DDR5",
+        description="Generasi teknologi RAM: DDR4 atau DDR5",
         examples=["DDR5"]
     )
     brand_group: Literal[
@@ -114,48 +135,51 @@ class RAMPredictionRequest(BaseModel):
         "Patriot", "RigidRAM", "SK hynix", "Samsung", "TeamGroup"
     ] = Field(
         ...,
-        description="Grup merek produsen RAM (15 kategori yang dikenali model)",
+        description="Merek produsen RAM (14 merek utama pasar + kategori 'Lainnya')",
         examples=["Corsair"]
     )
     condition_group: Literal["Baru", "Bekas", "Open box", "Refurbished"] = Field(
         ...,
-        description="Kondisi fisik barang: Baru, Bekas, Open box, atau Refurbished",
+        description="Kondisi fisik unit barang di pasar",
         examples=["Baru"]
     )
     capacity_gb: float = Field(
         ...,
         gt=0,
         le=2048,
-        description="Kapasitas total RAM dalam Gigabyte (GB)",
+        description="Kapasitas total memori dalam Gigabyte (GB)",
         examples=[32.0]
     )
     bus_speed_mhz: float = Field(
         ...,
         ge=800,
         le=12000,
-        description="Kecepatan frekuensi bus dalam Megahertz (MHz)",
+        description="Frekuensi kecepatan bus transfer data dalam Megahertz (MHz)",
         examples=[6000.0]
     )
     unit_type: Literal["Kit (2 keping)", "Single"] = Field(
         ...,
-        description="Konfigurasi unit: Single atau Kit (2 keping)",
+        description="Konfigurasi modul fisik RAM (keping tunggal atau sepasang kit)",
         examples=["Kit (2 keping)"]
     )
     form_factor: Literal["Desktop (UDIMM)", "Laptop (SODIMM)", "Server (RDIMM)"] = Field(
         ...,
-        description="Faktor bentuk perangkat: Desktop (UDIMM), Laptop (SODIMM), atau Server (RDIMM)",
+        description="Bentuk fisik modul RAM sesuai peruntukan perangkat komputer",
         examples=["Desktop (UDIMM)"]
     )
     is_ecc: Union[int, bool] = Field(
         0,
-        description="Error-Correcting Code flag: 0/False = Non-ECC, 1/True = ECC",
+        description="Flag Error-Correcting Code: 0/False = Non-ECC, 1/True = ECC (server/workstation)",
         examples=[0]
     )
 
     @field_validator("is_ecc", mode="before")
     @classmethod
     def normalize_is_ecc(cls, v: Any) -> int:
-        """Coerce boolean or integer input into 0 or 1."""
+        """
+        Melakukan normalisasi otomatis (type coercion) untuk nilai is_ecc.
+        Menerima input boolean (True/False) maupun integer (1/0) dan mengubahnya menjadi integer 0 atau 1.
+        """
         if isinstance(v, bool):
             return 1 if v else 0
         try:
@@ -164,7 +188,7 @@ class RAMPredictionRequest(BaseModel):
                 return val
         except (ValueError, TypeError):
             pass
-        raise ValueError("is_ecc harus bernilai 0, 1, false, atau true.")
+        raise ValueError("Field 'is_ecc' harus bernilai biner: 0, 1, false, atau true.")
 
     model_config = {
         "json_schema_extra": {
@@ -183,25 +207,29 @@ class RAMPredictionRequest(BaseModel):
 
 
 class ConfidenceInterval(BaseModel):
-    lower_bound_p10: float = Field(..., description="Batas bawah estimasi persentil ke-10 (USD)")
-    upper_bound_p90: float = Field(..., description="Batas atas estimasi persentil ke-90 (USD)")
+    """Skema respon untuk rentang batas bawah dan atas estimasi harga (USD)."""
+    lower_bound_p10: float = Field(..., description="Batas bawah estimasi kuantil persentil ke-10 (USD)")
+    upper_bound_p90: float = Field(..., description="Batas atas estimasi kuantil persentil ke-90 (USD)")
 
 
 class PredictionMetadata(BaseModel):
-    model_name: str
-    tree_count: int
-    input_spec: Dict[str, Any]
+    """Metadata teknis eksekusi model pada saat inferensi."""
+    model_name: str = Field(..., description="Nama algoritma model terpilih")
+    tree_count: int = Field(..., description="Jumlah pohon keputusan pada ensemble Random Forest")
+    input_spec: Dict[str, Any] = Field(..., description="Vektor parameter spesifikasi yang diproses model")
 
 
 class RAMPredictionResponse(BaseModel):
+    """Skema payload respon sukses prediksi harga RAM dari API."""
     success: bool = True
     currency: str = "USD"
-    predicted_price: float = Field(..., description="Estimasi harga titik prediksi utama (USD)")
+    predicted_price: float = Field(..., description="Estimasi titik harga utama hasil prediksi model (USD)")
     confidence_interval: ConfidenceInterval
     metadata: PredictionMetadata
 
 
 class HealthResponse(BaseModel):
+    """Skema status kesiapan dan kesehatan layanan ML."""
     status: str = "healthy"
     service: str = "RAM Price Intelligence ML Service"
     model_loaded: bool
@@ -210,11 +238,16 @@ class HealthResponse(BaseModel):
     python_version: str
 
 
-# --- Custom Exception Handlers ---
+# ==============================================================================
+# PENANGANAN PENGECUALIAN / ERROR HANDLING
+# ==============================================================================
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    """Return clean, standardized JSON response on validation errors."""
+    """
+    Menangani kesalahan validasi skema input (HTTP 422).
+    Mengembalikan respon JSON yang rapi dan terstruktur agar mudah diparsing oleh Laravel.
+    """
     errors = []
     for err in exc.errors():
         field_name = " -> ".join(str(loc) for loc in err.get("loc", []))
@@ -236,8 +269,11 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    """Catch-all exception handler to ensure JSON response for server errors."""
-    logger.exception(f"Unhandled server error on {request.url.path}: {exc}")
+    """
+    Menangkap semua pengecualian yang tidak terduga pada server (HTTP 500).
+    Mencegah crash aplikasi dan menyajikan pesan error JSON yang informatif.
+    """
+    logger.exception(f"Terjadi kesalahan internal tidak tertangani pada rute {request.url.path}: {exc}")
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={
@@ -249,11 +285,16 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
-# --- API Routes ---
+# ==============================================================================
+# RUTE-RUTE ENDPOINT REST API
+# ==============================================================================
 
 @app.get("/", summary="Root Index", tags=["General"])
 def root_index():
-    """Service status and quick info."""
+    """
+    Endpoint indeks utama layanan.
+    Menampilkan status online dan daftar endpoint yang tersedia pada layanan ini.
+    """
     return {
         "service": "RAM Price Intelligence ML Service",
         "version": "1.0.0",
@@ -269,7 +310,14 @@ def root_index():
 
 @app.get("/health", response_model=HealthResponse, summary="Health Check", tags=["General"])
 def health_check():
-    """Verify that the FastAPI service is running and the ML model is loaded."""
+    """
+    Endpoint pemeriksaan kesehatan dan kesiapan model (Health Check).
+
+    Rute ini dipanggil oleh Laravel (GET /prediction/health) untuk memastikan:
+    1. Server FastAPI aktif dan merespon pada port 8000.
+    2. Model Random Forest telah sukses dimuat ke memori.
+    3. Versi dependensi Python dan Scikit-Learn cocok dengan model biner.
+    """
     is_loaded = "pipeline" in bundle_state and "meta" in bundle_state
     model_name = bundle_state["meta"].get("model_name") if is_loaded else None
     return HealthResponse(
@@ -283,14 +331,16 @@ def health_check():
 
 @app.get("/metadata", summary="Model Metadata & Options", tags=["Model"])
 def get_model_metadata():
-    """Return valid categories, supported speeds, capacities, and model evaluation metrics.
+    """
+    Endpoint untuk mengambil metadata model dan daftar opsi kategori valid.
 
-    Useful for frontend/Laravel dynamic dropdown population and analytics display.
+    Data ini digunakan oleh backend Laravel untuk mempopulasi pilihan formulir,
+    memvalidasi input di sisi klien, dan menampilkan metrik performa model pada halaman analitik.
     """
     if "meta" not in bundle_state:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Model metadata belum siap dimuat."
+            detail="Model metadata belum siap dimuat ke dalam memori."
         )
     return {
         "success": True,
@@ -305,10 +355,16 @@ def get_model_metadata():
     tags=["Prediction"]
 )
 def predict_ram_price(request: RAMPredictionRequest):
-    """Execute RAM Price prediction using the trained Random Forest model.
+    """
+    Endpoint inti inferensi prediksi harga RAM menggunakan Random Forest Regressor.
 
-    Takes 8 required RAM specifications, applies preprocessing, and returns
-    the point estimate along with 10th and 90th percentile bounds in USD.
+    Alur eksekusi:
+    1. Memverifikasi kesiapan model di memori.
+    2. Menyusun dictionary spesifikasi hardware dari objek request tervalidasi.
+    3. Memanggil predict_price() untuk menjalankan preprocessing dan inferensi pada 300 pohon.
+    4. Mengukur dan mencatat latensi eksekusi (durasi dalam milidetik).
+    5. Menghitung titik estimasi dan interval ketidakpastian P10 & P90 dalam USD.
+    6. Mengembalikan payload JSON lengkap ke Laravel.
     """
     if "pipeline" not in bundle_state or "meta" not in bundle_state:
         raise HTTPException(
@@ -317,6 +373,7 @@ def predict_ram_price(request: RAMPredictionRequest):
         )
 
     try:
+        # Menyusun dictionary spesifikasi hardware sesuai 8 fitur yang dipelajari model
         spec = {
             "ram_generation": request.ram_generation,
             "brand_group": request.brand_group,
@@ -328,21 +385,21 @@ def predict_ram_price(request: RAMPredictionRequest):
             "is_ecc": int(request.is_ecc)
         }
 
-        # Predict using original bundle and preprocessing logic
-        import time
+        # Menjalankan proses prediksi dengan mencatat waktu eksekusi inferensi
         t_start = time.time()
         point, lo, hi = predict_price(bundle_state, spec)
         duration_ms = (time.time() - t_start) * 1000
         logger.info(
-            f"Prediction completed in {duration_ms:.2f} ms | Spec: {spec['brand_group']} {spec['ram_generation']} "
-            f"{spec['capacity_gb']}GB {spec['bus_speed_mhz']}MHz -> Point: ${point:.2f}"
+            f"Inferensi berhasil dalam {duration_ms:.2f} ms | Spesifikasi: {spec['brand_group']} {spec['ram_generation']} "
+            f"{spec['capacity_gb']}GB {spec['bus_speed_mhz']}MHz -> Estimasi: ${point:.2f}"
         )
 
-        # Ensure positive realistic numbers
+        # Memastikan nilai prediksi berupa angka realistis positif (minimal $1.00) dan dibulatkan 2 desimal
         point = round(max(1.0, float(point)), 2)
         lo = round(max(1.0, float(lo)), 2)
         hi = round(max(1.0, float(hi)), 2)
 
+        # Mengembalikan struktur data sesuai kontrak RAMPredictionResponse
         return RAMPredictionResponse(
             success=True,
             currency="USD",
@@ -358,15 +415,16 @@ def predict_ram_price(request: RAMPredictionRequest):
             )
         )
     except Exception as e:
-        logger.exception(f"Inference error for input {request.model_dump()}: {e}")
+        logger.exception(f"Terjadi kesalahan saat memproses inferensi untuk input {request.model_dump()}: {e}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Gagal memproses prediksi: {str(e)}"
         ) from e
 
 
+# Titik masuk eksekusi langsung jika berkas dijalankan secara mandiri
 if __name__ == "__main__":
     import uvicorn
-    # Default port 8000 for FastAPI ML Service, overridable via ML_PORT or PORT env var
+    # Port default 8000 untuk layanan ML FastAPI, dapat disesuaikan lewat environment variable
     port = int(os.getenv("ML_PORT", os.getenv("PORT", "8000")))
     uvicorn.run("main:app", host="127.0.0.1", port=port, reload=False)
