@@ -4,70 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{ $title ?? 'RAM Price Intelligence | Machine Learning Portfolio' }}</title>
-    <meta name="description" content="Platform Machine Learning portofolio interaktif untuk analisis pasar RAM dan estimasi harga perangkat keras berbasis Random Forest Regressor.">
+    <title>{{ $title ?? 'RAM Prince V1.1 | Retro-Futuristic RAM Price Intelligence' }}</title>
+    <meta name="description" content="Platform Machine Learning untuk analisis pasar RAM komputer dan estimasi harga perangkat keras berbasis Random Forest Regressor 300 estimators dengan antarmuka Retro-Futurism modern.">
 
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Google Fonts: Orbitron, Space Grotesk, Inter, & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Chart.js for Data Visualizations -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Tailwind CSS (CDN Configured for PRD Futuristic AI Theme) -->
+    <!-- Tailwind CSS (Configured for Premium Retro-Futurism) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
+                        // Official Retro-Futurism Palette
+                        rf: {
+                            bg: '#080B18',          // Primary Dark Space Background
+                            bgSec: '#0D1426',       // Secondary Dark Deep Navy
+                            surface: '#111B31',     // Standard Surface
+                            elevated: '#17233B',    // Elevated Card Surface
+                            cyan: '#00E5FF',        // Core Neon Cyan Brand
+                            blue: '#3478FF',        // Electric Blue Accent
+                            purple: '#A855F7',      // Neon Purple Accent
+                            magenta: '#FF3CAC',     // Neon Magenta Highlight
+                            text: '#F4F7FF',        // Primary High-Contrast Text
+                            textSec: '#9BA8C7',     // Secondary Informative Text
+                            muted: '#64748B',       // Muted Meta Text
+                            success: '#22C55E',     // Empirical Success
+                            warning: '#F59E0B',     // Domain Warning
+                            error: '#EF4444',       // System / Validation Error
+                        },
+                        // Backward compatibility mappings
                         brand: {
-                            dark: '#062A2C',         // Primary Dark Petrol Teal
-                            darkGlass: 'rgba(6, 42, 44, 0.85)',
-                            teal: '#257D7D',         // Secondary Teal
-                            lightTeal: '#3EA8A8',    // Interactive Teal Highlight
-                            cyan: '#38BDF8',         // Futuristic AI Cyan Glow
-                            emerald: '#10B981',      // Positive / Accuracy State
-                            amber: '#F59E0B',        // Warning / High-Cap State
-                            bg: '#F3F6F6',           // Clean Surface Base
-                            surface: '#FFFFFF',      // Card Surface
-                            text: '#182B2C',         // High-contrast Text
-                            muted: '#64748B',        // Subdued Technical Text
-                            border: '#E2E8F0',       // Crisp Neutral Borders
-                            borderDark: 'rgba(255, 255, 255, 0.12)',
+                            dark: '#080B18',
+                            teal: '#00E5FF',
+                            lightTeal: '#3478FF',
+                            accent: '#3478FF',
+                            bg: '#080B18',
+                            surface: '#111B31',
+                            text: '#F4F7FF',
+                            muted: '#9BA8C7',
+                            border: '#17233B',
                         }
                     },
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Orbitron"', '"Space Grotesk"', 'sans-serif'],
+                        space: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     boxShadow: {
-                        'soft': '0 4px 20px -2px rgba(6, 42, 44, 0.06)',
-                        'card': '0 10px 30px -4px rgba(6, 42, 44, 0.08)',
-                        'glow': '0 0 35px -5px rgba(37, 125, 125, 0.35)',
-                        'glow-cyan': '0 0 30px -4px rgba(56, 189, 248, 0.45)',
-                        'glass': '0 8px 32px 0 rgba(6, 42, 44, 0.15)',
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'float-slow': 'float 9s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-                        'scanline': 'scanline 2s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
-                            '50%': { opacity: '1', transform: 'scale(1.04)' },
-                        },
-                        scanline: {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(1000%)' },
-                        }
+                        'neon-cyan': '0 0 15px rgba(0, 229, 255, 0.35), 0 0 3px rgba(0, 229, 255, 0.5)',
+                        'neon-cyan-lg': '0 0 25px rgba(0, 229, 255, 0.45), 0 0 5px rgba(0, 229, 255, 0.7)',
+                        'neon-blue': '0 0 15px rgba(52, 120, 255, 0.35), 0 0 3px rgba(52, 120, 255, 0.5)',
+                        'neon-purple': '0 0 15px rgba(168, 85, 247, 0.35), 0 0 3px rgba(168, 85, 247, 0.5)',
+                        'cyber-card': '0 8px 24px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06)',
+                        'cyber-glow': '0 8px 30px -4px rgba(0, 229, 255, 0.15), 0 0 0 1px rgba(0, 229, 255, 0.35)',
                     }
                 }
             }
@@ -75,111 +72,156 @@
     </script>
 
     <style>
+        :root {
+            --rf-bg: #080B18;
+            --rf-bg-sec: #0D1426;
+            --rf-surface: #111B31;
+            --rf-elevated: #17233B;
+            --rf-cyan: #00E5FF;
+            --rf-blue: #3478FF;
+            --rf-purple: #A855F7;
+            --rf-magenta: #FF3CAC;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F3F6F6;
-            color: #182B2C;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #080B18;
+            color: #F4F7FF;
             overflow-x: hidden;
         }
 
-        /* Futuristic Glassmorphism Utilities */
-        .glass-dark {
-            background: rgba(6, 42, 44, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-        }
-
-        .glass-teal {
-            background: rgba(37, 125, 125, 0.08);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(37, 125, 125, 0.20);
-        }
-
-        /* Subtle Technological Grid Pattern */
-        .tech-grid-dark {
-            background-size: 40px 40px;
+        /* Subtle Retro-Futuristic Digital Grid Background */
+        .cyber-grid {
             background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
         }
 
-        .tech-grid-light {
-            background-size: 32px 32px;
-            background-image: 
-                linear-gradient(to right, rgba(6, 42, 44, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(6, 42, 44, 0.03) 1px, transparent 1px);
+        /* Scanline Overlay Effect (Controlled & Non-intrusive) */
+        .scanlines {
+            position: relative;
         }
-
-        /* Holographic laser scanline for AI prediction */
-        .ai-scanner-beam {
+        .scanlines::before {
+            content: " ";
+            display: block;
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #38BDF8, #257D7D, transparent);
-            box-shadow: 0 0 15px #38BDF8, 0 0 30px #257D7D;
-            animation: scanline 2.2s ease-in-out infinite alternate;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.35;
         }
 
-        /* Custom scrollbar */
+        /* Subtle Glow Typography */
+        .glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+        }
+        .glow-blue {
+            text-shadow: 0 0 12px rgba(52, 120, 255, 0.6);
+        }
+
+        /* Chrome & Metallic Accents */
+        .chrome-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 45%, #94A3B8 55%, #CBD5E1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cyber-border {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(135deg, rgba(17, 27, 49, 0.85) 0%, rgba(13, 20, 38, 0.95) 100%);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        .cyber-border:hover {
+            border-color: rgba(0, 229, 255, 0.35);
+            box-shadow: 0 8px 30px -4px rgba(0, 229, 255, 0.15), inset 0 0 0 1px rgba(0, 229, 255, 0.2);
+        }
+
+        /* Interactive Focus Outlines (WCAG AA Compliant) */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #00E5FF;
+            outline-offset: 2px;
+        }
+
+        /* Retro-Futuristic Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #F3F6F6;
+            background: #080B18;
+            border-left: 1px solid #111B31;
         }
         ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
+            background: #17233B;
+            border: 1px solid rgba(0, 229, 255, 0.2);
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #257D7D;
+            background: #00E5FF;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
         }
 
-        /* Respect accessibility reduced motion */
+        /* Respect Accessibility Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
-            .animate-float,
-            .animate-float-slow,
-            .animate-pulse-glow,
-            .ai-scanner-beam {
-                animation: none !important;
-                transform: none !important;
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
 
     @stack('styles')
 </head>
-<body class="bg-brand-bg text-brand-text min-h-screen flex flex-col antialiased selection:bg-brand-teal selection:text-white">
+<body class="bg-rf-bg text-rf-text min-h-screen flex flex-col antialiased selection:bg-rf-cyan selection:text-rf-bg cyber-grid relative">
+
+    <!-- Ambient Retro-Futuristic Glow Gradients (Subtle & Restrained) -->
+    <div class="fixed top-0 left-1/4 -z-10 w-96 h-96 bg-rf-cyan/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed top-1/3 right-10 -z-10 w-96 h-96 bg-rf-blue/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-10 left-1/3 -z-10 w-96 h-96 bg-rf-purple/5 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Global Navigation Bar -->
     @include('layouts.navbar')
 
     <!-- Main Content Area -->
-    <main class="flex-grow">
+    <main class="flex-grow relative z-10">
         @yield('content')
     </main>
 
     <!-- Global Footer -->
     @include('layouts.footer')
 
-    <!-- Global Scripts -->
+    <!-- Global Chart.js Retro-Futurism Defaults -->
     <script>
-        // Mobile navigation toggle
         document.addEventListener('DOMContentLoaded', function () {
+            if (window.Chart) {
+                Chart.defaults.color = '#9BA8C7';
+                Chart.defaults.borderColor = 'rgba(23, 35, 59, 0.7)';
+                Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+                Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(13, 20, 38, 0.95)';
+                Chart.defaults.plugins.tooltip.titleColor = '#00E5FF';
+                Chart.defaults.plugins.tooltip.bodyColor = '#F4F7FF';
+                Chart.defaults.plugins.tooltip.borderColor = 'rgba(0, 229, 255, 0.3)';
+                Chart.defaults.plugins.tooltip.borderWidth = 1;
+                Chart.defaults.plugins.tooltip.padding = 10;
+                Chart.defaults.plugins.tooltip.cornerRadius = 6;
+            }
+
+            // Mobile menu toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             if (mobileBtn && mobileMenu) {
                 mobileBtn.addEventListener('click', function () {
+                    const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+                    mobileBtn.setAttribute('aria-expanded', !isExpanded);
                     mobileMenu.classList.toggle('hidden');
                 });
             }
@@ -188,4 +230,3 @@
     @stack('scripts')
 </body>
 </html>
-

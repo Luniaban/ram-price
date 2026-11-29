@@ -99,18 +99,18 @@
    "Median_APE_%": 12.766
   },
   "Decision Tree": {
-   "MAE_USD": 60.128,
-   "RMSE_USD": 245.176,
+   "MAE_USD": 60.249,
+   "RMSE_USD": 245.193,
    "R2_USD": 0.487,
-   "R2_log": 0.89,
-   "Median_APE_%": 10.043
+   "R2_log": 0.887,
+   "Median_APE_%": 10.103
   },
   "Random Forest": {
-   "MAE_USD": 53.286,
-   "RMSE_USD": 253.976,
-   "R2_USD": 0.449,
+   "MAE_USD": 53.275,
+   "RMSE_USD": 253.898,
+   "R2_USD": 0.45,
    "R2_log": 0.897,
-   "Median_APE_%": 9.096
+   "Median_APE_%": 9.265
   },
   "Gradient Boosting": {
    "MAE_USD": 52.774,
@@ -122,17 +122,17 @@
  },
  "importance": {
   "num__capacity_gb": 0.7121,
-  "num__bus_speed_mhz": 0.1106,
+  "num__bus_speed_mhz": 0.1109,
   "cat__condition_group_Bekas": 0.0395,
-  "cat__ram_generation_DDR4": 0.0376,
-  "cat__condition_group_Baru": 0.0295,
+  "cat__ram_generation_DDR4": 0.0386,
+  "cat__condition_group_Baru": 0.0293,
   "cat__form_factor_Server (RDIMM)": 0.0098,
   "cat__brand_group_Lainnya": 0.0075,
-  "cat__condition_group_Open box": 0.0069,
-  "cat__ram_generation_DDR5": 0.0067,
+  "cat__condition_group_Open box": 0.007,
+  "cat__ram_generation_DDR5": 0.0054,
   "cat__form_factor_Laptop (SODIMM)": 0.0049,
-  "num__is_ecc": 0.0049,
-  "cat__form_factor_Desktop (UDIMM)": 0.0037,
+  "num__is_ecc": 0.0048,
+  "cat__form_factor_Desktop (UDIMM)": 0.0038,
   "cat__brand_group_Crucial": 0.0035,
   "cat__brand_group_Generik": 0.0035,
   "cat__brand_group_Samsung": 0.0032
