@@ -7,18 +7,18 @@ use Tests\TestCase;
 class PageRoutesTest extends TestCase
 {
     /**
-     * Test Home route returns 200 and key sections.
+     * Test Home route returns 200 and key sections (Positivus UI).
      */
     public function test_home_page_returns_200(): void
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('Understand RAM Prices.');
-        $response->assertSee('Predict with Intelligence.');
+        $response->assertSee('Ketahui harga wajar RAM sebelum membeli');
+        $response->assertSee('Random Forest');
         $response->assertSee('2.700');
         $response->assertSee('300');
-        $response->assertSee('9.1%');
-        $response->assertSee('Coba Prediksi Sekarang');
+        $response->assertSee('9,1%');
+        $response->assertSee('Coba kalkulator');
     }
 
     /**
@@ -34,28 +34,28 @@ class PageRoutesTest extends TestCase
     }
 
     /**
-     * Test Prediction route returns 200 and form elements.
+     * Test Prediction route returns 200 and form elements (Positivus UI).
      */
     public function test_prediction_page_returns_200(): void
     {
         $response = $this->get('/prediction');
         $response->assertStatus(200);
         $response->assertSee('Kalkulator Prediksi Harga RAM');
-        $response->assertSee('Generasi RAM');
-        $response->assertSee('Kapasitas Total');
-        $response->assertSee('Kecepatan Bus');
-        $response->assertSee('Merek Produsen');
-        $response->assertSee('Hitung Estimasi Harga');
+        $response->assertSee('Tipe RAM');
+        $response->assertSee('Kapasitas');
+        $response->assertSee('Kecepatan');
+        $response->assertSee('Merek / Seri');
+        $response->assertSee('Hitung Prediksi');
     }
 
     /**
-     * Test Analysis route returns 200 and charts.
+     * Test Analysis route returns 200 and charts (Positivus UI).
      */
     public function test_analysis_page_returns_200(): void
     {
         $response = $this->get('/analysis');
         $response->assertStatus(200);
-        $response->assertSee('Analisis Pasar RAM Empiris');
+        $response->assertSee('Analisis Sebaran Harga Pasar RAM');
         $response->assertSee('$10.00');
         $response->assertSee('$160.00');
         $response->assertSee('$244.45');
@@ -74,7 +74,7 @@ class PageRoutesTest extends TestCase
     {
         $response = $this->get('/dataset');
         $response->assertStatus(200);
-        $response->assertSee('Dataset & Pipeline Preprocessing', false);
+        $response->assertSee('Dataset &amp; Pipeline Preprocessing', false);
         $response->assertSee('2.899 Baris');
         $response->assertSee('2.700 Baris');
         $response->assertSee('ram_clean.csv');
@@ -91,11 +91,11 @@ class PageRoutesTest extends TestCase
     {
         $response = $this->get('/model');
         $response->assertStatus(200);
-        $response->assertSee('Performa & Evaluasi Model Machine Learning', false);
+        $response->assertSee('Performa &amp; Evaluasi Model Machine Learning', false);
         $response->assertSee('9.096%');
         $response->assertSee('$53.286');
         $response->assertSee('0.897');
-        $response->assertSee('MSE (USD²)', false);
+        $response->assertSee('RMSE ($)', false);
         $response->assertSee('chartActualVsPred');
         $response->assertSee('chartErrorDist');
         $response->assertSee('chartImportance');

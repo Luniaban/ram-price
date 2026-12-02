@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Feedback;
 use App\Services\DataService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Throwable;
 
 class PageController extends Controller
 {
@@ -21,11 +23,18 @@ class PageController extends Controller
      */
     public function home(): View
     {
+        try {
+            $testimonials = Feedback::publishedTestimonials()->take(12)->get();
+        } catch (Throwable $e) {
+            $testimonials = collect();
+        }
+
         return view('home.index', [
             'title' => 'RAM Price Intelligence | Machine Learning Portfolio',
             'activeNav' => 'home',
             'summary' => $this->dataService->getSummaryStats(),
             'meta' => $this->dataService->getMetadata(),
+            'testimonials' => $testimonials,
         ]);
     }
 

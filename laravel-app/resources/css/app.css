@@ -1,0 +1,242 @@
+/* ==========================================================
+   Tema Positivus — hitam #191A23, lime #B9FF66, abu #F3F3F3
+   + Global Motion System (2026 Modern Minimalist)
+   ========================================================== */
+
+:root {
+    --motion-fast: 150ms;
+    --motion-normal: 250ms;
+    --motion-smooth: 350ms;
+    --motion-reveal: 500ms;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #191A23;
+    overflow-x: hidden;
+}
+
+/* Transisi masuk halaman (ringan, tidak menghambat navigasi) */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: pageEnter var(--motion-smooth) var(--ease-out-expo) both;
+}
+
+/* Sistem Scroll Reveal */
+.reveal,
+.fade-up,
+.stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity var(--motion-reveal) var(--ease-out-expo),
+        transform var(--motion-reveal) var(--ease-out-expo);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible,
+.fade-up.is-visible,
+.stagger-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in {
+    opacity: 0;
+    transition: opacity var(--motion-reveal) var(--ease-standard);
+}
+
+.fade-in.is-visible {
+    opacity: 1;
+}
+
+/* Efek mengambang halus untuk ilustrasi hero */
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Animasi tombol global */
+.animated-button,
+a[class*='bg-ink-900'],
+button[class*='bg-ink-900'] {
+    transition:
+        transform var(--motion-fast) var(--ease-out-expo),
+        background-color var(--motion-normal) var(--ease-standard),
+        color var(--motion-normal) var(--ease-standard),
+        box-shadow var(--motion-normal) var(--ease-standard),
+        opacity var(--motion-fast) var(--ease-standard);
+}
+
+.animated-button:hover:not(:disabled),
+a[class*='bg-ink-900']:hover,
+button[class*='bg-ink-900']:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.animated-button:active:not(:disabled),
+a[class*='bg-ink-900']:active,
+button[class*='bg-ink-900']:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Animasi dropdown navbar */
+.dropdown-panel {
+    transform-origin: top right;
+    transition:
+        opacity var(--motion-fast) var(--ease-out-expo),
+        transform var(--motion-fast) var(--ease-out-expo);
+}
+
+.dropdown-panel.is-closing {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+}
+
+.dropdown-panel.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Judul bagian: teks di atas blok lime (tetap rapi saat turun baris) */
+.hl-lime {
+    display: inline;
+    background: #B9FF66;
+    padding: 0.05em 0.4em;
+    border-radius: 10px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+/* Banner judul halaman (Analisis, Dataset, Performa Model):
+   latar putih polos, judul bertanda lime seperti desain referensi */
+.about-hero-gradient {
+    background: #FFFFFF;
+}
+.about-hero-gradient h1 {
+    display: inline;
+    background: #B9FF66;
+    padding: 0.05em 0.4em;
+    border-radius: 10px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+/* Elemen aktif / sorotan: lime solid dengan garis hitam */
+.pill-active-gradient {
+    background: #B9FF66;
+    border-color: #191A23;
+}
+
+.nav-pill-active {
+    background: #B9FF66;
+}
+
+/* Kartu: garis hitam tegas (bayangan keras diatur lewat tailwind.config) */
+.border-gray-200,
+.border-gray-200\/90,
+.border-gray-200\/80,
+.border-gray-200\/70 {
+    border-color: #191A23 !important;
+}
+
+/* Kolom isian */
+select,
+input[type='number'],
+input[type='text'],
+input[type='email'],
+textarea {
+    border-color: #191A23 !important;
+    border-radius: 14px;
+}
+
+input[type='checkbox'] {
+    accent-color: #191A23;
+}
+
+/* Akordeon alur kerja (halaman Home) */
+.process-item summary {
+    list-style: none;
+}
+.process-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Fokus keyboard terlihat jelas */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 2px solid #191A23;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .fade-up,
+    .fade-in,
+    .stagger-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* Input di footer gelap: garis putih (mengalahkan aturan input global) */
+footer input[type='email'] {
+    border-color: #FFFFFF !important;
+}
+
+/* Bayangan hijau: kartu bertepi hitam mendapat cahaya lime saat disorot + hover lift */
+.shadow-soft,
+.shadow-card,
+.shadow-glow,
+.hover-lift,
+.interactive-card {
+    transition:
+        transform var(--motion-normal) var(--ease-out-expo),
+        box-shadow var(--motion-normal) var(--ease-out-expo),
+        border-color var(--motion-fast) var(--ease-standard);
+}
+.shadow-soft:hover,
+.shadow-card:hover,
+.shadow-glow:hover,
+.hover-lift:hover,
+.interactive-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 0 #191A23, 0 20px 40px -12px rgba(120, 200, 20, 0.55);
+}

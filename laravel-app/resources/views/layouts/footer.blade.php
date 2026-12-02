@@ -1,108 +1,56 @@
-<footer class="bg-rf-bg text-rf-textSec border-t border-rf-elevated mt-20 transition-all relative">
-    <!-- Top Cyber Accent Line -->
-    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-rf-cyan/40 to-transparent"></div>
+<footer class="mt-24 lg:mt-32 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto bg-ink-900 text-white rounded-t-[45px] px-6 sm:px-10 lg:px-16 pt-14 pb-10">
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            <!-- Col 1: Brand Info -->
-            <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-rf-surface border border-rf-cyan/40 flex items-center justify-center text-rf-cyan shadow-neon-cyan">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="block font-heading text-base font-black text-white tracking-wider">
-                            RAM<span class="text-rf-cyan">PRINCE</span>
-                        </span>
-                        <span class="block text-[11px] font-mono text-rf-cyan">
-                            RAM Price Intelligence
-                        </span>
-                    </div>
-                </div>
+        <!-- Baris atas: logo, tautan, ikon sosial -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                <svg class="w-8 h-8" viewBox="-32 -32 64 64" aria-hidden="true">
+                    <path fill="#B9FF66" d="M0-30C3-10 10-3 30 0 10 3 3 10 0 30-3 10-10 3-30 0-10-3-3-10 0-30Z" />
+                </svg>
+                <span class="text-2xl font-medium">RAM Prince</span>
+            </a>
 
-                <p class="text-xs text-rf-textSec leading-relaxed">
-                    Platform Machine Learning untuk analisis pasar RAM komputer dan estimasi harga perangkat keras berbasis Random Forest Regressor 300 estimators dengan antarmuka Retro-Futurism modern.
-                </p>
-
-                <div class="pt-1">
-                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono bg-rf-surface text-rf-cyan border border-rf-cyan/30 shadow-neon-cyan">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rf-cyan animate-pulse"></span>
-                        Akses Publik Terbuka (Tanpa Login)
-                    </span>
-                </div>
-            </div>
-
-            <!-- Col 2: Navigation -->
-            <div>
-                <h4 class="font-heading text-xs font-bold uppercase tracking-widest text-white mb-4 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded bg-rf-cyan"></span>
-                    Navigasi Halaman
-                </h4>
-                <ul class="space-y-2 text-xs font-mono text-rf-textSec">
-                    <li><a href="{{ route('home') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Home</a></li>
-                    <li><a href="{{ route('about') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Tentang Proyek</a></li>
-                    <li><a href="{{ route('prediction') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Kalkulator Prediksi</a></li>
-                    <li><a href="{{ route('analysis') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Analisis Pasar</a></li>
-                    <li><a href="{{ route('dataset') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Dataset & Pembersihan</a></li>
-                    <li><a href="{{ route('model') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Performa Model ML</a></li>
-                    <li><a href="{{ route('documentation') }}" class="hover:text-rf-cyan hover:translate-x-1 inline-block transition-all">// Dokumentasi Teknis</a></li>
-                </ul>
-            </div>
-
-            <!-- Col 3: Technology Stack -->
-            <div>
-                <h4 class="font-heading text-xs font-bold uppercase tracking-widest text-white mb-4 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded bg-rf-blue"></span>
-                    Arsitektur Sistem
-                </h4>
-                <ul class="space-y-2.5 text-xs text-rf-textSec font-mono">
-                    <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rf-cyan"></span>
-                        <span>Frontend: <strong class="text-white">Laravel 10 + Tailwind CSS</strong></span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rf-blue"></span>
-                        <span>Web Server: <strong class="text-white">PHP 8.1 / 8.4 (Port 8001)</strong></span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rf-purple"></span>
-                        <span>ML Microservice: <strong class="text-white">FastAPI Python (Port 8000)</strong></span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rf-cyan"></span>
-                        <span>Algoritma: <strong class="text-white">Random Forest (300 Trees)</strong></span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rf-magenta"></span>
-                        <span>Visualisasi: <strong class="text-white">Chart.js (Cyber Theme)</strong></span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Col 4: Dataset & Disclaimer -->
-            <div>
-                <h4 class="font-heading text-xs font-bold uppercase tracking-widest text-white mb-4 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded bg-rf-purple"></span>
-                    Integritas Data
-                </h4>
-                <p class="text-xs text-rf-textSec leading-relaxed mb-3">
-                    Dataset riset bersumber dari Kaggle (<em>E-Commerce RAM Pricing Intelligence 2026</em> oleh kanchana1990) dengan 2.700 data observasi pasar e-commerce yang telah dibersihkan.
-                </p>
-                <div class="p-3.5 rounded-lg bg-rf-surface border border-rf-elevated text-xs text-rf-textSec">
-                    <strong class="text-rf-cyan font-mono block mb-1">Catatan Kurs Konversi:</strong>
-                    Estimasi model berbasis dollar AS (USD). Konversi IDR menggunakan kurs acuan transparan ($1 = Rp 17.900) yang dapat disesuaikan pada kalkulator.
-                </div>
+            <!-- Ikon sosial: ganti href dengan akun sebenarnya -->
+            <div class="flex items-center gap-5">
+                <a href="#" aria-label="LinkedIn" class="w-[30px] h-[30px] rounded-full bg-white text-ink-900 flex items-center justify-center text-[13px] font-bold leading-none hover:bg-brand">in</a>
+                <a href="#" aria-label="Facebook" class="w-[30px] h-[30px] rounded-full bg-white text-ink-900 flex items-center justify-center hover:bg-brand">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5H16.6V4.4C16.3 4.4 15.4 4.3 14.4 4.3c-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21z" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="X (Twitter)" class="w-[30px] h-[30px] rounded-full bg-white text-ink-900 flex items-center justify-center hover:bg-brand">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.2 3H21l-6.5 7.4L22 21h-6l-4.7-6.1L5.9 21H3l7-8L2.5 3h6.1l4.3 5.7zM17.1 19h1.6L7.8 4.9H6.1z" />
+                    </svg>
+                </a>
             </div>
         </div>
 
-        <!-- Bottom Divider & Copyright -->
-        <div class="border-t border-rf-elevated mt-14 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-rf-muted gap-4">
-            <p>© {{ date('Y') }} RAM Prince V1.1 — Retro-Futuristic Hardware Valuation Intelligence.</p>
-            <p class="text-rf-muted">
-                Dikembangkan untuk Presentasi Akademik & Portofolio Profesional Machine Learning.
-            </p>
+        <!-- Baris tengah: kontak + berlangganan -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div class="space-y-5">
+                <span class="inline-block bg-brand text-ink-900 text-xl font-medium px-2 rounded-[7px]">Kontak:</span>
+                <!-- Ganti dengan kontak sebenarnya -->
+                <p class="text-[17px]">Email: sybnainulkrm@gmail.com</p>
+                <p class="text-[17px]">Telepon: 0812-0000-0000</p>
+                <p class="text-[17px] max-w-xs">Alamat: Probolinggo, Jawa Timur, Indonesia</p>
+            </div>
+
+            <form action="#" onsubmit="return false" class="rounded-[14px] bg-[#292A32] p-6 sm:p-10 flex flex-col sm:flex-row gap-5">
+                <label for="f-email" class="sr-only">Email</label>
+                <input id="f-email" type="email" placeholder="Email"
+                    class="flex-1 min-w-0 rounded-[14px] border border-white bg-transparent text-white placeholder:text-white/70 px-7 py-5 text-[17px]">
+                <button type="submit"
+                    class="rounded-[14px] bg-brand text-ink-900 px-7 py-5 text-[17px] hover:bg-white transition-colors whitespace-nowrap">
+                    Berlangganan kabar
+                </button>
+            </form>
+        </div>
+
+        <!-- Baris bawah -->
+        <div class="mt-12 pt-8 border-t border-white flex flex-col sm:flex-row gap-3 sm:gap-8 text-[17px]">
+            <p>© {{ date('Y') }} RAM Prince. Seluruh hak cipta dilindungi.</p>
+            <a href="{{ route('documentation') }}" class="underline underline-offset-4 hover:text-brand">Kebijakan privasi</a>
         </div>
     </div>
 </footer>

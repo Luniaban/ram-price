@@ -1,0 +1,94 @@
+:root {
+    --admin-fast: 150ms;
+    --admin-normal: 250ms;
+    --admin-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-color: #F8FAFC;
+    color: #191A23;
+}
+
+@keyframes adminFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-page-enter {
+    animation: adminFadeIn 320ms var(--admin-ease) both;
+}
+
+.admin-card {
+    transition:
+        transform var(--admin-normal) var(--admin-ease),
+        box-shadow var(--admin-normal) var(--admin-ease),
+        border-color var(--admin-fast) ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(25, 26, 35, 0.08);
+}
+
+.admin-btn {
+    transition:
+        transform var(--admin-fast) var(--admin-ease),
+        background-color var(--admin-fast) ease,
+        color var(--admin-fast) ease,
+        opacity var(--admin-fast) ease;
+}
+
+.admin-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* Sidebar collapse state on desktop */
+@media (min-width: 1024px) {
+    body.sidebar-collapsed #admin-sidebar {
+        width: 5rem;
+    }
+
+    body.sidebar-collapsed .sidebar-label,
+    body.sidebar-collapsed .sidebar-brand-text {
+        display: none;
+    }
+
+    body.sidebar-collapsed .sidebar-link {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    body.sidebar-collapsed .sidebar-link[data-tooltip]:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: calc(100% + 10px);
+        top: 50%;
+        transform: translateY(-50%);
+        background: #191A23;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 10px;
+        border-radius: 8px;
+        white-space: nowrap;
+        z-index: 60;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

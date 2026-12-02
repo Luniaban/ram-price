@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="RAM-Bot, maskot RAM Prince">
+  <g fill="none" stroke="#191A23" stroke-width="2.5">
+    <ellipse cx="200" cy="215" rx="185" ry="70" transform="rotate(-18 200 215)"/>
+    <ellipse cx="200" cy="215" rx="160" ry="48" transform="rotate(-18 200 215)"/>
+  </g>
+  <!-- antena -->
+  <path d="M200 74V44" stroke="#191A23" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="200" cy="36" r="13" fill="#B9FF66" stroke="#191A23" stroke-width="5"/>
+  <!-- kepala -->
+  <rect x="82" y="74" width="236" height="196" rx="46" fill="#191A23"/>
+  <rect x="98" y="90" width="204" height="164" rx="34" fill="#B9FF66" stroke="#191A23" stroke-width="4"/>
+  <!-- mata -->
+  <circle cx="156" cy="162" r="25" fill="#fff" stroke="#191A23" stroke-width="5"/>
+  <circle cx="244" cy="162" r="25" fill="#fff" stroke="#191A23" stroke-width="5"/>
+  <circle cx="162" cy="166" r="10" fill="#191A23"/>
+  <circle cx="250" cy="166" r="10" fill="#191A23"/>
+  <!-- mulut berupa kontak RAM -->
+  <rect x="148" y="212" width="104" height="26" rx="8" fill="#191A23"/>
+  <g fill="#B9FF66"><rect x="158" y="220" width="8" height="12"/><rect x="174" y="220" width="8" height="12"/><rect x="190" y="220" width="8" height="12"/><rect x="206" y="220" width="8" height="12"/><rect x="222" y="220" width="8" height="12"/><rect x="238" y="220" width="6" height="12"/></g>
+  <!-- badan -->
+  <rect x="136" y="282" width="128" height="84" rx="22" fill="#191A23"/>
+  <rect x="164" y="304" width="72" height="14" rx="7" fill="#B9FF66"/>
+  <rect x="164" y="328" width="44" height="14" rx="7" fill="#fff"/>
+  <!-- lengan -->
+  <path d="M136 308q-44 6-52 38" stroke="#191A23" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M264 308q44 6 52 38" stroke="#191A23" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- bintang -->
+  <g transform="translate(336 96) scale(1.1)"><path d="M0-30C3-10 10-3 30 0 10 3 3 10 0 30-3 10-10 3-30 0-10-3-3-10 0-30Z" fill="#fff" stroke="#191A23" stroke-width="2.2"/></g>
+  <g transform="translate(58 300) scale(1.0)"><path d="M0-30C3-10 10-3 30 0 10 3 3 10 0 30-3 10-10 3-30 0-10-3-3-10 0-30Z" fill="#191A23"/></g>
+</svg>
